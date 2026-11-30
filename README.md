@@ -11,6 +11,8 @@ Popular colour themes for [herdr](https://herdr.dev) desktop.
 | `monokai` | dark |
 | `catppuccin-mocha` | dark |
 | `catppuccin-latte` | light |
+| `tokyo-night` | dark |
+| `tokyo-night-day` | light |
 
 ## Install
 
@@ -68,3 +70,4 @@ The themes go into `$HERDR_APP_HOME/themes`, else `~/.config/herdr-app/themes`.
 - VS Code colours from Visual Studio Code's Dark Modern and Light Modern themes and default terminal palette ([microsoft/vscode](https://github.com/microsoft/vscode)), MIT.
 - Monokai palette by Wimer Hazenberg ([monokai.nl](https://monokai.nl)).
 - Catppuccin palette ([catppuccin/kitty](https://github.com/catppuccin/kitty)), MIT.
+- Tokyo Night palette by Folke Lemaitre ([folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim)), Apache-2.0.
