@@ -26,3 +26,25 @@ jobs:
               and ((.colors // {}) | [.[]] | all(test("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$")))
             ' "$f" > /dev/null || { echo "invalid theme: $f"; exit 1; }
           done
+
+  install:
+    name: install and uninstall
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      HERDR_APP_HOME: ${{ runner.temp }}/herdr-app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: install keeps other themes and records its own
+        run: |
+          mkdir -p "$HERDR_APP_HOME/themes" && echo '{}' > "$HERDR_APP_HOME/themes/mine.json"
+          echo old > "$HERDR_APP_HOME/themes/dropped.json" && echo dropped.json > "$HERDR_APP_HOME/themes/.herdr-themes"
+          sh install.sh
+          for f in themes/*.json; do cmp "$f" "$HERDR_APP_HOME/$f"; done
+          test -f "$HERDR_APP_HOME/themes/mine.json"
+          test ! -e "$HERDR_APP_HOME/themes/dropped.json"
+          diff <(cd themes && ls *.json) "$HERDR_APP_HOME/themes/.herdr-themes"
+      - name: README uninstall removes only this plugin's themes
+        run: |
+          (cd "$HERDR_APP_HOME/themes" && xargs rm -f < .herdr-themes && rm .herdr-themes)
+          test "$(ls -A "$HERDR_APP_HOME/themes")" = mine.json

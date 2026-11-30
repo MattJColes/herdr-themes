@@ -24,12 +24,11 @@ herdr plugin update herdr-themes
 ## Uninstall
 
 ```sh
-herdr plugin action invoke herdr-themes.uninstall
+herdr plugin uninstall herdr-themes && (cd ~/.config/herdr-app/themes && xargs rm -f < .herdr-themes && rm .herdr-themes)
 ```
 
-This deletes the themes and uninstalls the plugin. Use it instead of
-`herdr plugin uninstall`, which can't remove the theme files. A layout showing
-one of these themes falls back to herdr's default.
+This uninstalls the plugin and deletes only the themes it added. A layout
+showing one of them falls back to herdr's default.
 
 ## Follow the system's light and dark mode
 
