@@ -14,6 +14,7 @@ Popular colour themes for [herdr](https://herdr.dev) desktop.
 | `tokyo-night` | dark |
 | `tokyo-night-day` | light |
 | `dracula` | dark |
+| `nord` | dark |
 
 ## Install
 
@@ -73,3 +74,4 @@ The themes go into `$HERDR_APP_HOME/themes`, else `~/.config/herdr-app/themes`.
 - Catppuccin palette ([catppuccin/kitty](https://github.com/catppuccin/kitty)), MIT.
 - Tokyo Night palette by Folke Lemaitre ([folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim)), Apache-2.0.
 - Dracula palette ([dracula/kitty](https://github.com/dracula/kitty)), MIT.
+- Nord palette by Arctic Ice Studio ([nordtheme/alacritty](https://github.com/nordtheme/alacritty)), MIT.
