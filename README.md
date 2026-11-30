@@ -1,6 +1,8 @@
 # herdr-themes
 
-Popular colour themes for [herdr](https://herdr.dev) desktop.
+Popular colour themes for [herdr](https://herdr.dev) desktop: 13 themes from
+8 families, each taken from the theme's official palette. Needs herdr 0.9.0 or
+later on macOS or Linux.
 
 | Theme | Appearance |
 |---|---|
@@ -40,6 +42,12 @@ herdr plugin uninstall herdr-themes && (cd ~/.config/herdr-app/themes && xargs r
 
 This uninstalls the plugin and deletes only the themes it added. A layout
 showing one of them falls back to herdr's default.
+
+## Troubleshooting
+
+If herdr desktop says a theme "is not one of graphite, ink, moss, paper" after
+you reinstall, the layout is holding on to the moment the file was missing.
+Press `ctrl-shift-l` twice to switch layout away and back, and it loads again.
 
 ## Follow the system's light and dark mode
 
