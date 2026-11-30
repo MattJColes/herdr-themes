@@ -47,7 +47,8 @@ showing one of them falls back to herdr's default.
 
 If herdr desktop says a theme "is not one of graphite, ink, moss, paper" after
 you reinstall, the layout is holding on to the moment the file was missing.
-Press `ctrl-shift-l` twice to switch layout away and back, and it loads again.
+Press `ctrl-shift-l` to cycle through the layouts until you're back on yours,
+and the theme loads again.
 
 ## Follow the system's light and dark mode
 
