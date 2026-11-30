@@ -5,14 +5,17 @@ name = "herdr-themes"
 version = "0.1.0" # x-release-please-version
 description = "Extra themes for herdr desktop: Gruvbox dark and light."
 min_herdr_version = "0.9.0"
+# The commands below are POSIX sh.
+platforms = ["macos", "linux"]
 
 # Install and update copy the themes in; herdr desktop picks up new files in themes/ live.
 [[build]]
 command = ["/bin/sh", "-c", "d=\"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/themes\" && mkdir -p \"$d\" && cp themes/*.json \"$d/\""]
 
-# Plugins have no uninstall hook, so removal is an action: deletes only the files this plugin ships.
+# Plugins have no uninstall hook, so uninstalling is an action: delete only the files this
+# plugin ships, then unregister the plugin.
 [[actions]]
-id = "remove"
-title = "Themes: remove from herdr desktop"
-description = "Delete this plugin's theme files from herdr desktop's themes folder. Run before uninstalling."
-command = ["/bin/sh", "-c", "d=\"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/themes\" && for f in themes/*.json; do rm -f \"$d/${f#themes/}\"; done"]
+id = "uninstall"
+title = "Themes: uninstall"
+description = "Delete this plugin's themes from herdr desktop and uninstall the plugin."
+command = ["/bin/sh", "-c", "d=\"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/themes\" && for f in themes/*.json; do rm -f \"$d/${f#themes/}\"; done && exec \"${HERDR_BIN_PATH:-herdr}\" plugin uninstall herdr-themes"]
