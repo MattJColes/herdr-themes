@@ -31,10 +31,10 @@ jobs:
     name: install and uninstall
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    env:
-      HERDR_APP_HOME: ${{ runner.temp }}/herdr-app
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The runner context isn't available in job-level env, so set it here.
+      - run: echo "HERDR_APP_HOME=$RUNNER_TEMP/herdr-app" >> "$GITHUB_ENV"
       - name: install keeps other themes and records its own
         run: |
           mkdir -p "$HERDR_APP_HOME/themes" && echo '{}' > "$HERDR_APP_HOME/themes/mine.json"
