@@ -1,11 +1,22 @@
 # herdr-themes
 
-Extra colour themes for [herdr](https://herdr.dev) desktop.
+Popular colour themes for [herdr](https://herdr.dev) desktop.
 
 | Theme | Appearance |
 |---|---|
 | `gruvbox-dark` | dark |
 | `gruvbox-light` | light |
+| `vscode-dark` | dark |
+| `vscode-light` | light |
+| `monokai` | dark |
+| `catppuccin-mocha` | dark |
+| `catppuccin-latte` | light |
+| `tokyo-night` | dark |
+| `tokyo-night-day` | light |
+| `dracula` | dark |
+| `nord` | dark |
+| `solarized-dark` | dark |
+| `solarized-light` | light |
 
 ## Install
 
@@ -60,3 +71,10 @@ The themes go into `$HERDR_APP_HOME/themes`, else `~/.config/herdr-app/themes`.
 ## Credits
 
 - Gruvbox palette by Pavel Pertsev ([morhetz/gruvbox](https://github.com/morhetz/gruvbox)), MIT.
+- VS Code colours from Visual Studio Code's Dark Modern and Light Modern themes and default terminal palette ([microsoft/vscode](https://github.com/microsoft/vscode)), MIT.
+- Monokai palette by Wimer Hazenberg ([monokai.nl](https://monokai.nl)).
+- Catppuccin palette ([catppuccin/kitty](https://github.com/catppuccin/kitty)), MIT.
+- Tokyo Night palette by Folke Lemaitre ([folke/tokyonight.nvim](https://github.com/folke/tokyonight.nvim)), Apache-2.0.
+- Dracula palette ([dracula/kitty](https://github.com/dracula/kitty)), MIT.
+- Nord palette by Arctic Ice Studio ([nordtheme/alacritty](https://github.com/nordtheme/alacritty)), MIT.
+- Solarized palette by Ethan Schoonover ([altercation/solarized](https://github.com/altercation/solarized)), MIT.
