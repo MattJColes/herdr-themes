@@ -8,6 +8,7 @@ Extra colour themes for [herdr](https://herdr.dev) desktop.
 | `gruvbox-light` | light |
 | `vscode-dark` | dark |
 | `vscode-light` | light |
+| `monokai` | dark |
 
 ## Install
 
@@ -63,3 +64,4 @@ The themes go into `$HERDR_APP_HOME/themes`, else `~/.config/herdr-app/themes`.
 
 - Gruvbox palette by Pavel Pertsev ([morhetz/gruvbox](https://github.com/morhetz/gruvbox)), MIT.
 - VS Code colours from Visual Studio Code's Dark Modern and Light Modern themes and default terminal palette ([microsoft/vscode](https://github.com/microsoft/vscode)), MIT.
+- Monokai palette by Wimer Hazenberg ([monokai.nl](https://monokai.nl)).
