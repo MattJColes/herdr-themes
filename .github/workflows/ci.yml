@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  themes:
+    name: validate themes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Each theme needs background, foreground, selection and 16 ansi colours, all #rrggbb.
+      - run: |
+          for f in themes/*.json; do
+            jq -e '
+              def hex: type == "string" and test("^#[0-9a-fA-F]{6}$");
+              (.background, .foreground, .selection | hex)
+              and (.cursor // "#000000" | hex)
+              and (.ansi | length == 16 and all(hex))
+              and ((.colors // {}) | [.[]] | all(test("^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$")))
+            ' "$f" > /dev/null || { echo "invalid theme: $f"; exit 1; }
+          done
