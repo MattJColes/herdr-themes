@@ -3,7 +3,7 @@
 id = "herdr-themes"
 name = "herdr-themes"
 version = "0.1.0" # x-release-please-version
-description = "Extra themes for herdr desktop: Gruvbox dark and light."
+description = "Extra themes for herdr desktop: Gruvbox and VS Code, dark and light."
 min_herdr_version = "0.9.0"
 # The commands below are POSIX sh.
 platforms = ["macos", "linux"]
