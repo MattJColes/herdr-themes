@@ -2,7 +2,7 @@
 
 id = "herdr-themes"
 name = "herdr-themes"
-version = "0.2.0" # x-release-please-version
+version = "1.0.0" # x-release-please-version
 description = "Popular colour themes for herdr desktop: Gruvbox, VS Code, Monokai, Catppuccin, Tokyo Night, Dracula, Nord and Solarized."
 min_herdr_version = "0.9.0"
 # The commands below are POSIX sh.
