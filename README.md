@@ -13,28 +13,36 @@ Extra colour themes for [herdr](https://herdr.dev) desktop.
 herdr plugin install MattJColes/herdr-themes
 ```
 
-Installing copies the themes into herdr desktop's `themes/` folder
-(`$HERDR_APP_HOME`, else `~/.config/herdr-app`). Pick one in herdr desktop's
-theme picker, or follow the system appearance in `settings.json`:
+Then pick a theme in herdr desktop's Settings. No restart needed.
+
+## Update
+
+```sh
+herdr plugin update herdr-themes
+```
+
+## Uninstall
+
+```sh
+herdr plugin uninstall herdr-themes && (cd ~/.config/herdr-app/themes && xargs rm -f < .herdr-themes && rm .herdr-themes)
+```
+
+This uninstalls the plugin and deletes only the themes it added. A layout
+showing one of them falls back to herdr's default.
+
+## Follow the system's light and dark mode
+
+Add a pair to `~/.config/herdr-app/settings.json`:
 
 ```json
 "theme": { "light": "gruvbox-light", "dark": "gruvbox-dark" }
 ```
 
-A theme picked in the picker overrides `settings.json` for that layout.
-
-## Uninstall
-
-herdr plugins have no uninstall hook, so remove the theme files first:
-
-```sh
-herdr plugin action invoke --plugin herdr-themes remove
-herdr plugin uninstall herdr-themes
-```
+A theme picked in Settings overrides this for that layout.
 
 ## Adding a theme
 
-Add `themes/<name>.json`:
+Add `themes/<name>.json` and a row to the table above:
 
 ```json
 {
@@ -45,9 +53,10 @@ Add `themes/<name>.json`:
 }
 ```
 
-Panel colours are derived from the terminal colours; `colors` overrides any of
-them by name (`accent`, `surface`, `border`, ...). CI checks every file.
+herdr derives the panel colours from the terminal colours; `colors` overrides
+any of them by name (`accent`, `surface`, `border`, ...). CI checks every file.
+The themes go into `$HERDR_APP_HOME/themes`, else `~/.config/herdr-app/themes`.
 
 ## Credits
 
-Gruvbox palette by Pavel Pertsev ([morhetz/gruvbox](https://github.com/morhetz/gruvbox)), MIT.
+- Gruvbox palette by Pavel Pertsev ([morhetz/gruvbox](https://github.com/morhetz/gruvbox)), MIT.
